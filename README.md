@@ -2,13 +2,14 @@
 
 Neusik is a web application that uses AI to remove background music from audio/video files, leaving only clear, isolated speech/vocals.
 
+**Live demo:** https://frontend-six-rho-18.vercel.app. The processing API behind it runs through an ngrok tunnel, so uploads only work while that tunnel is up.
+
 ## Features
 
-- Upload audio/video files (MP3, WAV, M4A, FLAC, OGG, AAC, MP4)
-- AI-powered vocal separation using Demucs
-- Real-time progress tracking
-- Download isolated vocals
-- Modern, responsive UI
+- Upload audio (MP3, WAV, M4A, FLAC, OGG, AAC) or video (MP4, MPEG, MOV, AVI, WebM, MKV), up to 100 MB by default
+- Vocal separation with Demucs
+- Progress updates while the job runs (the frontend polls the job status)
+- Download the isolated vocals
 
 ## Tech Stack
 
@@ -29,7 +30,7 @@ Neusik is a web application that uses AI to remove background music from audio/v
 
 ```bash
 # Clone repository
-git clone <repository-url>
+git clone https://github.com/Obycodez55/neusik.git
 cd neusik
 
 # Start all services
@@ -41,9 +42,11 @@ docker-compose logs -f
 
 ### Access Application
 
-- **Frontend**: http://localhost:3001
-- **Backend API**: http://localhost:3000
-- **Redis**: localhost:6379
+- **Frontend**: http://localhost:8001
+- **Backend API**: http://localhost:8000
+- **Redis**: localhost:6389
+
+These are the host ports mapped in `docker-compose.yml`.
 
 ### Stop Services
 
@@ -103,7 +106,7 @@ neusik/
 
 ## Environment Variables
 
-See `.env.example` for required environment variables.
+The backend reads its settings from `backend/.env`. The variables and their defaults are listed in the [Backend README](backend/README.md#3-environment-configuration). `docker-compose.yml` sets them for the Docker setup.
 
 ## Documentation
 
